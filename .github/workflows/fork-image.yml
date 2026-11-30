@@ -1,11 +1,11 @@
-# The fork's own image: ghcr.io/jlhudson/paperclip:mobile, which Muster's Paperclip stack pulls.
+# The fork's own image: ghcr.io/jlhudson/paperclip:<commit>, built from master, which Muster's Paperclip stack pulls.
 # Upstream's docker.yml only runs in paperclipai/paperclip, so this builds the same production
 # stage with no runner build context (the Dockerfile then builds its own Runner).
 name: Fork image
 
 on:
   push:
-    branches: [mobile]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
             PAPERCLIP_BUILD_COMMIT=${{ github.sha }}
           push: true
           tags: |
-            ghcr.io/jlhudson/paperclip:mobile
-            ghcr.io/jlhudson/paperclip:mobile-${{ github.sha }}
+            ghcr.io/jlhudson/paperclip:latest
+            ghcr.io/jlhudson/paperclip:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
