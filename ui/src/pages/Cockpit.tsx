@@ -10,6 +10,7 @@ import { projectsApi } from "../api/projects";
 import { agentsApi } from "../api/agents";
 import { dashboardApi } from "../api/dashboard";
 import { authApi } from "../api/auth";
+import { describeError } from "../api/errors";
 import { queryKeys } from "../lib/queryKeys";
 import { cn, agentUrl, formatCents, issueUrl } from "../lib/utils";
 import { timeAgo } from "../lib/timeAgo";
@@ -335,7 +336,7 @@ function BlockedDetail({ companyId, issue }: { companyId: string; issue: Issue }
           {unblock.isPending ? "Unblocking…" : "Done, unblock it"}
         </Button>
       </div>
-      {unblock.isError ? <p className="text-xs text-destructive">Could not unblock. Open the task and change its status there.</p> : null}
+      {unblock.error ? <p className="text-xs text-destructive">{describeError(unblock.error).body}</p> : null}
     </div>
   );
 }
