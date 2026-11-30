@@ -10,6 +10,7 @@ import {
   DollarSign,
   History,
   Search,
+  Gauge,
   SquarePen,
   Network,
   Boxes,
@@ -190,6 +191,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
             <span className="truncate">New Task</span>
           </button>
           <SidebarNavItem to="/search" label="Search" icon={Search} />
+          <SidebarNavItem to="/cockpit" label="Cockpit" icon={Gauge} />
           {responsibilitiesHome ? (
             <>
               <SidebarNavItem to="/responsibilities" label="Dashboard" icon={Compass} />
